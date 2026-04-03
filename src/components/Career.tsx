@@ -12,7 +12,10 @@ const Career = () => {
           <div className="career-timeline">
             <div className="career-dot"></div>
           </div>
-          <div className="career-info-box">
+
+          {/* CURRENT WORKING JOBS */}
+
+          {/* <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
                 <h4>Co-Founder</h4>
@@ -24,51 +27,63 @@ const Career = () => {
               Building CallHQ.ai, a voice AI platform for
               automating customer calls, support, and conversions.
             </p>
+          </div> */}
+
+           <div className="career-info-box">
+            <div className="career-info-in">
+              <div className="career-role">
+                <h4>Full-Stack Developer</h4>
+                <h5>Nirvotech | Lucknow,UP</h5>
+              </div>
+              <h3>2025-26</h3>
+            </div>
+            <p>
+              <u><b>Full-Stack Developer Intern (2025 – 26):</b></u><br/>
+              Developed and maintained full-stack web applications using modern
+              technologies including JavaScript, React, Node.js, and MySQL;
+              implemented responsive UI components and optimized backend APIs for 
+              performance and scalability; worked on data-driven features and integrations 
+              to support real-world business use cases; 
+              collaborated with cross-functional teams to deliver high-quality, 
+              production-ready solutions; contributed to debugging, testing, and deployment 
+              processes to ensure smooth application functionality.
+            </p>
           </div>
+
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Adobe</h4>
-                <h5>6+ years · Noida</h5>
+                <h4>Data Scientist Intern</h4>
+                <h5>SRDT | Lucknow,UP</h5>
               </div>
-              <h3>2017–24</h3>
+              <h3>Sept-25</h3>
             </div>
             <p>
-              Senior Lead Software Engineer (Feb 2024 – May 2024). Lead Software
-              Engineer (Feb 2021 – Feb 2024). Software Engineer II (Dec 2017 –
-              Feb 2021): internationalization, globalization, and localization for
-              Adobe Technical Communication Suite; functional and linguistic testing
-              strategy; in-house tooling; collaboration with product and engineering
-              for high-quality localized releases.
+              Worked on data preprocessing, exploratory data analysis, and machine learning 
+              model development; built a laptop price prediction model using Python 
+              on Google Colab; applied tools such as Pandas, NumPy, and Matplotlib; 
+              performed data cleaning and feature engineering.
             </p>
           </div>
+
+         
+          
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Consultant</h4>
-                <h5>Genpact Headstrong </h5>
+                <h4>Data Scientist & Analytics Intern</h4>
+                <h5>Tamizhan Skills | Remote</h5>
               </div>
-              <h3>2016–17</h3>
+              <h3>June-July 2025</h3>
             </div>
             <p>
-              Sep 2016 – Nov 2017. Developed and maintained WCF services consumed
-              by the UI; deployment support across environments; NUnit tests and
-              coverage; bug fixes from QA and users; database work.
+              Performed data cleaning, exploratory data analysis, and visualization using Python; 
+              worked on real-world datasets to derive actionable insights; utilized tools 
+              including Pandas, NumPy, and Matplotlib; improved 
+              data-driven problem-solving and analytical skills.
             </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Sf Engineer</h4>
-                <h5>Infogain</h5>
-              </div>
-              <h3>2013-16</h3>
-            </div>
-            <p>
-              Software engineering across enterprise projects, contributing to
-              design, development, and delivery of business applications.
-            </p>
-          </div>
+          </div> 
+
         </div>
       </div>
     </div>
