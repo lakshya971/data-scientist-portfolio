@@ -6,11 +6,10 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          I am currently co-founder of CallHQ.ai, building real-time voice AI for
-          businesses. I am a technologist at heart with strong business judgment—
-          I enjoy going from product strategy to hands-on engineering. My background
-          spans leadership at Adobe, founding Broki and CallHQ, and shipping
-          full-stack products end to end.
+          I am a Data Scientist focused on turning data into actionable insights. I have a strong analytical mindset and enjoy transforming complex data into impactful machine learning solutions. 
+          <br/>
+          <br/>
+          With experience in Python, data analysis,Feature Engineering, and real-world projects, I build end-to-end data-driven solutions that solve business problems and accelerates business growth.
         </p>
       </div>
     </div>
