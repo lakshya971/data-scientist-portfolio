@@ -88,7 +88,7 @@ const SocialIcons = () => {
       </div>
       <a
         className="resume-button"
-        href="/Lakshya_Asthana.pdf"
+        href="/Lakshya_Asthana_da.pdf"
         target="_blank"
         rel="noreferrer"
       >
