@@ -2,15 +2,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  place-items: center;
   justify-content: center;
   position: relative;
-  opacity: 1;
-  height: auto;
+  width: 100%;
   margin: auto;
-  margin-bottom: 250px;
-  padding: 120px 0px;
-  padding-bottom: -150px;
+  margin-bottom: 100px;
+  padding: 100px 5vw;
+  overflow: hidden;
+  background-color: var(--backgroundColor);
 }
 
 .certification-section h2 {
@@ -23,8 +22,9 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  margin-top: 50px;
-  margin-bottom: 90px;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 2;
 }
 
 .certification-section h2 > span {
@@ -32,42 +32,91 @@
   font-weight: 300;
 }
 
-.certification-container {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
-/* ── Grid Layout ── */
-.certification-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
-  margin-top: 60px;
-}
-
-.certification-card {
+/* ── Marquee Layout ── */
+.cert-marquee-wrapper {
+  position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  gap: 30px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(8px);
-  transition: all 0.3s ease;
-  cursor: pointer;
+  padding: 20px 0;
 }
 
-.certification-card:hover {
-  border-color: rgba(94, 234, 212, 0.3);
+.cert-marquee-row-container {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.cert-marquee-track {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  width: max-content;
+  animation: marquee-horizontal var(--duration) linear infinite;
+  will-change: transform;
+}
+
+.cert-marquee-row-container:hover .cert-marquee-track {
+  animation-play-state: paused;
+}
+
+.cert-marquee-track.reverse {
+  animation-name: marquee-horizontal-reverse;
+}
+
+@keyframes marquee-horizontal {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Translate exactly 50% to loop the duplicated items seamlessly */
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-horizontal-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* ── Certificate Card ── */
+.cert-marquee-card {
+  position: relative;
+  width: 300px;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+}
+
+.cert-marquee-card:hover {
+  border-color: rgba(94, 234, 212, 0.35);
   background: rgba(94, 234, 212, 0.05);
   transform: translateY(-5px);
-  box-shadow: 0 8px 32px rgba(94, 234, 212, 0.1);
+  box-shadow:
+    0 8px 40px rgba(94, 234, 212, 0.1),
+    0 0 20px rgba(94, 234, 212, 0.05);
 }
 
 /* ── Certificate Image ── */
-.cert-image-wrapper {
+.cert-marquee-image-wrapper {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -78,29 +127,27 @@
   justify-content: center;
 }
 
-.cert-image {
+.cert-marquee-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform 0.4s ease;
 }
 
-.certification-card:hover .cert-image {
+.cert-marquee-card:hover .cert-marquee-image {
   transform: scale(1.05);
 }
 
-/* ── Modal removed - cards are now clickable ── */
-
 /* ── Card Info ── */
-.cert-info {
-  padding: 16px;
+.cert-marquee-info {
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   flex-grow: 1;
 }
 
-.cert-info h4 {
+.cert-marquee-info h4 {
   font-size: 16px;
   font-weight: 500;
   margin: 0;
@@ -108,7 +155,7 @@
   line-height: 1.3;
 }
 
-.cert-info p {
+.cert-marquee-info p {
   font-size: 13px;
   font-weight: 300;
   margin: 0;
@@ -116,93 +163,92 @@
   opacity: 0.8;
 }
 
-/* ── Modal Overlay ── */
-/* Modal removed - PDFs open in new tab */
-
-/* ── Responsive Design ── */
-@media (max-width: 1400px) {
-  .certification-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 25px;
-  }
+/* ── Fade Overlays ── */
+.cert-fade-left,
+.cert-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 25%;
+  pointer-events: none;
+  z-index: 5;
 }
 
-@media (max-width: 1024px) {
-  .certification-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-  }
+.cert-fade-left {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    var(--backgroundColor) 0%,
+    rgba(10, 14, 23, 0.85) 25%,
+    rgba(10, 14, 23, 0.5) 60%,
+    transparent 100%
+  );
+}
 
+.cert-fade-right {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    var(--backgroundColor) 0%,
+    rgba(10, 14, 23, 0.85) 25%,
+    rgba(10, 14, 23, 0.5) 60%,
+    transparent 100%
+  );
+}
+
+/* ── Responsive Design ── */
+@media (max-width: 1024px) {
   .certification-section h2 {
     font-size: 50px;
     line-height: 50px;
-    margin-bottom: 60px;
+    margin-bottom: 40px;
   }
 
-  .certification-container {
-    padding: 0 30px;
+  .cert-marquee-card {
+    width: 280px;
   }
 }
 
 @media (max-width: 768px) {
-  .certification-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-  }
-
   .certification-section h2 {
     font-size: 40px;
     line-height: 40px;
-    margin-bottom: 50px;
+    margin-bottom: 30px;
   }
 
-  .certification-container {
-    padding: 0 20px;
+  .cert-marquee-card {
+    width: 240px;
   }
 
-  .cert-modal-content {
-    padding: 20px;
-    max-width: 95vw;
+  .cert-marquee-track {
+    gap: 20px;
   }
 
-  .cert-modal-content img {
-    max-width: 100%;
+  .cert-marquee-wrapper {
+    gap: 20px;
+  }
+
+  .cert-fade-left,
+  .cert-fade-right {
+    width: 15%;
   }
 }
 
 @media (max-width: 480px) {
-  .certification-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
   .certification-section h2 {
     font-size: 32px;
     line-height: 32px;
-    margin-bottom: 40px;
   }
 
-  .certification-container {
-    padding: 0 15px;
+  .cert-marquee-card {
+    width: 220px;
   }
 
-  .cert-info h4 {
+  .cert-marquee-info h4 {
     font-size: 14px;
   }
 
-  .cert-info p {
+  .cert-marquee-info p {
     font-size: 12px;
-  }
-
-  .cert-modal-content {
-    padding: 15px;
-  }
-
-  .cert-modal-info h3 {
-    font-size: 18px;
-  }
-
-  .cert-modal-info p {
-    font-size: 14px;
   }
 }

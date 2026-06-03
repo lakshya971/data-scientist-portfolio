@@ -1,3 +1,4 @@
+import { useRef, useEffect } from "react";
 import "./styles/Certification.css";
 
 interface Certificate {
@@ -110,41 +111,111 @@ const certificates: Certificate[] = [
 
 ];
 
-const Certification = () => {
-  const handleCardClick = (cert: Certificate) => {
-    // Open PDF in new tab
+const firstRow = certificates.slice(0, Math.ceil(certificates.length / 2));
+const secondRow = certificates.slice(Math.ceil(certificates.length / 2));
+
+function CertCard({ cert }: { cert: Certificate }) {
+  const handleCardClick = () => {
     window.open(cert.filePath, "_blank");
   };
 
   return (
-    <div className="certification-section section-container">
-      <div className="certification-container">
-        <h2>
-          Certifications <span>&</span>
-          <br /> Achievements
-        </h2>
+    <div className="cert-marquee-card" onClick={handleCardClick}>
+      <div className="cert-marquee-image-wrapper">
+        <img src={cert.imagePath} alt={cert.title} className="cert-marquee-image" />
+      </div>
+      <div className="cert-marquee-info">
+        <h4>{cert.title}</h4>
+        <p>{cert.issuer}</p>
+      </div>
+    </div>
+  );
+}
 
-        <div className="certification-grid">
-          {certificates.map((cert) => (
-            <div
-              key={cert.id}
-              className="certification-card"
-              onClick={() => handleCardClick(cert)}
-            >
-              <div className="cert-image-wrapper">
-                <img 
-                  src={cert.imagePath} 
-                  alt={cert.title}
-                  className="cert-image"
-                />
-              </div>
-              <div className="cert-info">
-                <h4>{cert.title}</h4>
-                <p>{cert.issuer}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+function MarqueeRow({ items, reverse = false, duration = "40s" }: { items: Certificate[], reverse?: boolean, duration?: string }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let scrollTimeout: NodeJS.Timeout;
+    let lastScrollY = window.scrollY;
+    let currentPlaybackRate = 1;
+    let targetPlaybackRate = 1;
+    let animationFrameId: number;
+
+    const updateAnimation = () => {
+      currentPlaybackRate += (targetPlaybackRate - currentPlaybackRate) * 0.1;
+      
+      if (trackRef.current) {
+        const animations = trackRef.current.getAnimations();
+        if (animations.length > 0) {
+          animations[0].playbackRate = currentPlaybackRate;
+        }
+      }
+
+      if (Math.abs(currentPlaybackRate - 1) > 0.01 || targetPlaybackRate > 1) {
+        animationFrameId = requestAnimationFrame(updateAnimation);
+      } else {
+        currentPlaybackRate = 1;
+        if (trackRef.current) {
+          const anims = trackRef.current.getAnimations();
+          if (anims.length > 0) anims[0].playbackRate = 1;
+        }
+      }
+    };
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const dy = Math.abs(currentScrollY - lastScrollY);
+      lastScrollY = currentScrollY;
+
+      targetPlaybackRate = 1 + dy * 0.15;
+      if (targetPlaybackRate > 5) targetPlaybackRate = 5;
+
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = requestAnimationFrame(updateAnimation);
+
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        targetPlaybackRate = 1;
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = requestAnimationFrame(updateAnimation);
+      }, 50);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearTimeout(scrollTimeout);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
+
+  return (
+    <div className="cert-marquee-row-container" style={{ "--duration": duration } as React.CSSProperties}>
+      <div ref={trackRef} className={`cert-marquee-track ${reverse ? "reverse" : ""}`}>
+        {/* Duplicate items to create a seamless infinite loop */}
+        {items.map((cert) => <CertCard key={`a-${cert.id}`} cert={cert} />)}
+        {items.map((cert) => <CertCard key={`b-${cert.id}`} cert={cert} />)}
+      </div>
+    </div>
+  );
+}
+
+const Certification = () => {
+  return (
+    <div className="certification-section section-container">
+      <h2>
+        Certifications <span>&</span>
+        <br /> Achievements
+      </h2>
+
+      <div className="cert-marquee-wrapper">
+        <MarqueeRow items={firstRow} duration="80s" />
+        <MarqueeRow items={secondRow} reverse duration="80s" />
+
+        <div className="cert-fade-left"></div>
+        <div className="cert-fade-right"></div>
       </div>
     </div>
   );
